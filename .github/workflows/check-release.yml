@@ -1,9 +1,13 @@
 # Downloads the published files as a user does, compares the checksums and starts the program on clean computers.
+# On an Intel Mac both packages are checked and one is started. A Mac with an Apple chip is asked for by hand:
+# GitHub often has none free, and a check that never started would look like a failure.
 name: check release
 on:
   release: { types: [published] }
   workflow_dispatch:
-    inputs: { tag: { description: "Release tag, for example v0.6.3", required: true } }
+    inputs:
+      tag: { description: "Release tag, for example v0.6.3", required: true }
+      apple: { description: "Also start it on a Mac with an Apple chip", type: boolean, default: false }
 permissions: { contents: read }
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -30,22 +34,39 @@ jobs:
         uses: actions/upload-artifact@v6
         with: { name: windows, path: out, if-no-files-found: ignore }
   mac:
-    strategy:
-      fail-fast: false
-      matrix: { include: [{ os: macos-latest, arch: arm64 }, { os: macos-15-intel, arch: x64 }] }
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15-intel
     steps:
-      - name: Download and compare the checksum
+      - name: Compare the checksums, check the signature of both packages
         run: |
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "*macOS-${{ matrix.arch }}.zip" -p SHA256SUMS.txt
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "*macOS-*.zip" -p SHA256SUMS.txt
           shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+          for a in arm64 x64; do
+            ditto -xk *macOS-$a.zip $a; A="$(find $a -maxdepth 2 -name '*.app' | head -1)"; codesign --verify --deep --verbose=2 "$A"
+            K="$(lipo -archs "$A/Contents/MacOS/$(defaults read "$PWD/$A/Contents/Info" CFBundleExecutable)")"; echo "$a: $K"; [ "$K" = "$(echo $a | sed s/^x64/x86_64/)" ]
+          done
       - name: Open the program
         run: |
-          ditto -xk *.zip app; A="$(find app -maxdepth 2 -name '*.app' | head -1)"; codesign --verify --deep --verbose=2 "$A"; file "$A/Contents/MacOS/"* | head -3
+          A="$(find x64 -maxdepth 2 -name '*.app' | head -1)"
           mkdir -p out; "$A/Contents/MacOS/$(defaults read "$PWD/$A/Contents/Info" CFBundleExecutable)" --selftest "$PWD/out" & P=$!
           for i in $(seq 120); do kill -0 $P 2>/dev/null || break; sleep 5; done
           if kill -0 $P 2>/dev/null; then kill $P; echo "the check did not finish"; exit 1; fi
           R=0; wait $P || R=$?; cat out/selftest.txt; exit $R
       - if: always()
         uses: actions/upload-artifact@v6
-        with: { name: "mac-${{ matrix.arch }}", path: out, if-no-files-found: ignore }
+        with: { name: mac-x64, path: out, if-no-files-found: ignore }
+  apple:
+    if: ${{ inputs.apple }}
+    runs-on: macos-latest
+    steps:
+      - name: Compare the checksum and open the program
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "*macOS-arm64.zip" -p SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+          ditto -xk *.zip app; A="$(find app -maxdepth 2 -name '*.app' | head -1)"; codesign --verify --deep --verbose=2 "$A"
+          mkdir -p out; "$A/Contents/MacOS/$(defaults read "$PWD/$A/Contents/Info" CFBundleExecutable)" --selftest "$PWD/out" & P=$!
+          for i in $(seq 120); do kill -0 $P 2>/dev/null || break; sleep 5; done
+          if kill -0 $P 2>/dev/null; then kill $P; echo "the check did not finish"; exit 1; fi
+          R=0; wait $P || R=$?; cat out/selftest.txt; exit $R
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: mac-arm64, path: out, if-no-files-found: ignore }

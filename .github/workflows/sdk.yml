@@ -14,7 +14,7 @@ jobs:
       - run: python -m compileall -q sdk/python && cd sdk/python && python -c "import quantstate as q; e = q.EMA(3); [e(x) for x in (1, 2, 3, 4)]; print(e.value if hasattr(e, 'value') else e)"
   csharp:
     runs-on: ${{ matrix.os }}
-    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-15-intel] } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
@@ -22,7 +22,7 @@ jobs:
       - run: dotnet build sdk/csharp/EmaCross -c Release --nologo
   cpp:
     runs-on: ${{ matrix.os }}
-    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-15-intel] } }
     steps:
       - uses: actions/checkout@v6
       - run: cmake -S sdk/cpp -B build && cmake --build build --config Release
