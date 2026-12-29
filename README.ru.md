@@ -12,9 +12,9 @@ QuantState Terminal показывает рынок криптовалют це�
 
 | Система | Файл | Нужно |
 |---|---|---|
-| **Windows** 10, 11 | [QuantState-Terminal-Setup-0.6.1.exe](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-Setup-0.6.1.exe) | 64 бита, 8 ГБ памяти, без прав администратора |
-| **Mac**, чип Apple | [QuantState-Terminal-0.6.1-macOS-arm64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-0.6.1-macOS-arm64.zip) | macOS 12 и новее, бета |
-| **Mac**, Intel | [QuantState-Terminal-0.6.1-macOS-x64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-0.6.1-macOS-x64.zip) | macOS 12 и новее, бета |
+| **Windows** 10, 11 | [QuantState-Terminal-Setup-0.6.1.exe](https://terminal.quantstate.pro/download/win?f=github) | 64 бита, 8 ГБ памяти, без прав администратора |
+| **Mac**, чип Apple | [QuantState-Terminal-0.6.1-macOS-arm64.zip](https://terminal.quantstate.pro/download/mac-arm64?f=github) | macOS 12 и новее, бета |
+| **Mac**, Intel | [QuantState-Terminal-0.6.1-macOS-x64.zip](https://terminal.quantstate.pro/download/mac-x64?f=github) | macOS 12 и новее, бета |
 | **Android, iPhone** | [terminal.quantstate.pro/app](https://terminal.quantstate.pro/app?f=github) | Android 8 с Chrome 92, iOS 15.4 |
 
 Тридцать дней открыто всё, карта не нужна. Потом остаётся тариф Free. Откройте файл, нажмите «Установить», войдите через браузер: первый живой график появляется примерно через три минуты, ключи бирж не нужны.
