@@ -7,7 +7,7 @@ body:
       value: Never post exchange keys, passwords or access keys here. For private matters write to support@quantstate.pro.
   - type: input
     id: version
-    attributes: { label: Version, description: "Settings, About", placeholder: "0.6.2" }
+    attributes: { label: Version, description: "Settings, About", placeholder: "0.6.3" }
     validations: { required: true }
   - type: dropdown
     id: system

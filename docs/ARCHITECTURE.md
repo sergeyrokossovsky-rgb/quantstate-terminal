@@ -62,7 +62,7 @@ A release is signed with a key that is never online. The terminal checks the sig
 ## How we check a release
 
 - 406 automatic tests of the terminal and 91 of the server;
-- a robot opens every window and presses every button, menu and switch with a real mouse, in two languages, on a crypto and on a futures instrument: 28,953 presses in version 0.6.2;
+- a robot opens every window and presses every button, menu and switch with a real mouse, in two languages, on a crypto and on a futures instrument: 28,953 presses without an error in the last full run (version 0.6.1);
 - installation from a downloaded file, a repeated installation, an update from the previous version and removal on Windows 11;
 - the phone app in a real browser: sign-in, every screen, eight languages, no connection;
 - after publication the files of this page are downloaded again and started on clean Windows and Mac computers of GitHub ([workflow](../.github/workflows/check-release.yml)).

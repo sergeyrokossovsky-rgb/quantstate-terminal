@@ -1,5 +1,10 @@
 # Changes
 
+## 0.6.3 (29 December 2026)
+
+- Mac: the package is sealed properly again. On the first start macOS could call 0.6.2 damaged.
+- The tape in two columns and the quick size buttons stay readable in narrow panels.
+
 ## 0.6.2 (29 December 2026)
 
 - Websites open inside the terminal on every Windows 10 and 11: X, Instagram, the economic calendar, FedWatch and any address you type. In 0.6.1 this panel stayed empty.

@@ -1,5 +1,8 @@
 name: sdk
-on: [push, pull_request, workflow_dispatch]
+on:
+  push: { branches: [main], paths: ["sdk/**", ".github/workflows/sdk.yml"] }
+  pull_request: { paths: ["sdk/**"] }
+  workflow_dispatch:
 permissions: { contents: read }
 jobs:
   python:
