@@ -4,11 +4,10 @@ permissions: { contents: read }
 jobs:
   python:
     runs-on: ubuntu-latest
-    strategy: { matrix: { python: ["3.9", "3.13"] } }
+    strategy: { fail-fast: false, matrix: { python: ["3.9", "3.13"] } }
+    container: "python:${{ matrix.python }}-slim"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "${{ matrix.python }}" }
       - run: python -m compileall -q sdk/python && cd sdk/python && python -c "import quantstate as q; e = q.EMA(3); [e(x) for x in (1, 2, 3, 4)]; print(e.value if hasattr(e, 'value') else e)"
   csharp:
     runs-on: ${{ matrix.os }}
