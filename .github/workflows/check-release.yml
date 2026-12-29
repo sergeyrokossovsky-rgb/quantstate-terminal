@@ -27,7 +27,7 @@ jobs:
           Get-Content out\selftest.txt -Encoding utf8; if ($p.ExitCode -ne 0) { throw "self-check: $($p.ExitCode)" }
           Start-Process $t "--uninstall","--quiet" -Wait; Start-Sleep 8; if (Test-Path $t) { throw "the program was not removed" }
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with: { name: windows, path: out, if-no-files-found: ignore }
   mac:
     strategy:
@@ -45,7 +45,7 @@ jobs:
           mkdir -p out; "$A/Contents/MacOS/$(defaults read "$PWD/$A/Contents/Info" CFBundleExecutable)" --selftest "$PWD/out" & P=$!
           for i in $(seq 120); do kill -0 $P 2>/dev/null || break; sleep 5; done
           if kill -0 $P 2>/dev/null; then kill $P; echo "the check did not finish"; exit 1; fi
-          wait $P; R=$?; cat out/selftest.txt; exit $R
+          R=0; wait $P || R=$?; cat out/selftest.txt; exit $R
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with: { name: "mac-${{ matrix.arch }}", path: out, if-no-files-found: ignore }
