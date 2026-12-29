@@ -1,6 +1,14 @@
 # Changes
 
-## 0.6.1 (2026-12-29)
+## 0.6.2 (29 December 2026)
+
+- Websites open inside the terminal on every Windows 10 and 11: X, Instagram, the economic calendar, FedWatch and any address you type. In 0.6.1 this panel stayed empty.
+- The assistant names the model that answered when it runs on your own computer.
+- The smoothness report names the right system on a Mac.
+- Built on .NET 10.0.16 with the security fixes of December 2026.
+- The Mac build is checked on Macs with an Intel and an Apple chip.
+
+## 0.6.1 (29 December 2026)
 
 - A window that installs the program from the downloaded file: one button, a few seconds, shortcuts, no administrator rights.
 - The start window appears at every start, looks for a new version, downloads it and offers to restart.

@@ -2,7 +2,7 @@
 
 ## Windows 10 and 11
 
-1. Download `QuantState-Terminal-Setup-0.6.1.exe` from [Releases](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/latest) or from [terminal.quantstate.pro/download](https://terminal.quantstate.pro/download?f=github).
+1. Download `QuantState-Terminal-Setup-0.6.2.exe` from [Releases](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/latest) or from [terminal.quantstate.pro/download](https://terminal.quantstate.pro/download?f=github).
 2. Open it. SmartScreen warns about every program that few people have downloaded so far: choose **More info**, then **Run anyway**.
 3. Press **Install**. The program goes to your own profile (`%LOCALAPPDATA%\Programs\QuantState Terminal`), administrator rights are not needed. Shortcuts appear on the desktop and in the Start menu.
 4. Press **Sign in**: the browser opens QuantState, you confirm the code, and the terminal opens.
@@ -29,7 +29,7 @@ Open [terminal.quantstate.pro/app](https://terminal.quantstate.pro/app?f=github)
 The checksums are in `SHA256SUMS.txt` next to every release.
 
 ```powershell
-Get-FileHash .\QuantState-Terminal-Setup-0.6.1.exe -Algorithm SHA256
+Get-FileHash .\QuantState-Terminal-Setup-0.6.2.exe -Algorithm SHA256
 ```
 
 ```bash

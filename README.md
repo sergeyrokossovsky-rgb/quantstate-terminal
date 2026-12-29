@@ -22,9 +22,9 @@ Windows · Mac · Android · iPhone
 
 | System | File | Needs |
 |---|---|---|
-| **Windows** 10, 11 | [QuantState-Terminal-Setup-0.6.1.exe](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-Setup-0.6.1.exe) | 64-bit, 8 GB of memory, no administrator rights |
-| **Mac**, Apple chip | [QuantState-Terminal-0.6.1-macOS-arm64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-0.6.1-macOS-arm64.zip) | macOS 12 or newer, beta |
-| **Mac**, Intel | [QuantState-Terminal-0.6.1-macOS-x64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.1/QuantState-Terminal-0.6.1-macOS-x64.zip) | macOS 12 or newer, beta |
+| **Windows** 10, 11 | [QuantState-Terminal-Setup-0.6.2.exe](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.2/QuantState-Terminal-Setup-0.6.2.exe) | 64-bit, 8 GB of memory, no administrator rights |
+| **Mac**, Apple chip | [QuantState-Terminal-0.6.2-macOS-arm64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.2/QuantState-Terminal-0.6.2-macOS-arm64.zip) | macOS 12 or newer, beta |
+| **Mac**, Intel | [QuantState-Terminal-0.6.2-macOS-x64.zip](https://github.com/sergeyrokossovsky-rgb/quantstate-terminal/releases/download/v0.6.2/QuantState-Terminal-0.6.2-macOS-x64.zip) | macOS 12 or newer, beta |
 | **Android, iPhone** | [terminal.quantstate.pro/app](https://terminal.quantstate.pro/app?f=github) | Android 8 with Chrome 92, iOS 15.4 |
 
 Thirty days with everything open, no card. After that the Free plan stays: charts, clusters, the liquidity heatmap, a common order book and tape, 92 indicators, a paper account and a trade journal.

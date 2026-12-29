@@ -3,7 +3,7 @@ name: check release
 on:
   release: { types: [published] }
   workflow_dispatch:
-    inputs: { tag: { description: "Release tag, for example v0.6.1", required: true } }
+    inputs: { tag: { description: "Release tag, for example v0.6.2", required: true } }
 permissions: { contents: read }
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
