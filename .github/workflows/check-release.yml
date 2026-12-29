@@ -1,0 +1,51 @@
+# Downloads the published files as a user does, compares the checksums and starts the program on clean computers.
+name: check release
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+    inputs: { tag: { description: "Release tag, for example v0.6.1", required: true } }
+permissions: { contents: read }
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - name: Download and compare the checksum
+        run: |
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p "*.exe" -p SHA256SUMS.txt
+          $f = Get-ChildItem *.exe; $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+          if (-not (Select-String -Path SHA256SUMS.txt -Pattern "$h  $($f.Name)" -SimpleMatch)) { throw "checksum differs: $h" }
+          "$($f.Name) $h"
+      - name: Install, start, remove
+        run: |
+          $f = (Get-ChildItem *.exe).FullName; $t = "$env:LOCALAPPDATA\Programs\QuantState Terminal\QuantState Terminal.exe"
+          $p = Start-Process $f "--install" -PassThru -Wait; if ($p.ExitCode -ne 0 -or -not (Test-Path $t)) { throw "installation: $($p.ExitCode)" }
+          $p = Start-Process $t "--selftest","$PWD\out" -PassThru; if (-not $p.WaitForExit(600000)) { $p.Kill(); throw "the check did not finish" }
+          Get-Content out\selftest.txt -Encoding utf8; if ($p.ExitCode -ne 0) { throw "self-check: $($p.ExitCode)" }
+          Start-Process $t "--uninstall","--quiet" -Wait; Start-Sleep 8; if (Test-Path $t) { throw "the program was not removed" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: windows, path: out, if-no-files-found: ignore }
+  mac:
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ os: macos-latest, arch: arm64 }, { os: macos-15-intel, arch: x64 }] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Download and compare the checksum
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "*macOS-${{ matrix.arch }}.zip" -p SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+      - name: Open the program
+        run: |
+          ditto -xk *.zip app; A="$(find app -maxdepth 2 -name '*.app' | head -1)"; codesign --verify --deep --verbose=2 "$A"; file "$A/Contents/MacOS/"* | head -3
+          mkdir -p out; "$A/Contents/MacOS/$(defaults read "$PWD/$A/Contents/Info" CFBundleExecutable)" --selftest "$PWD/out" & P=$!
+          for i in $(seq 120); do kill -0 $P 2>/dev/null || break; sleep 5; done
+          if kill -0 $P 2>/dev/null; then kill $P; echo "the check did not finish"; exit 1; fi
+          wait $P; R=$?; cat out/selftest.txt; exit $R
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "mac-${{ matrix.arch }}", path: out, if-no-files-found: ignore }

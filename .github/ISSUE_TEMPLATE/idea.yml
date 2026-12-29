@@ -1,0 +1,8 @@
+name: Idea
+description: An exchange, an indicator, a panel, a language, anything
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would help you, description: "Describe the task you want to solve rather than the button you want to see" }
+    validations: { required: true }

@@ -1,0 +1,26 @@
+name: sdk
+on: [push, pull_request, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ["3.9", "3.13"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python -m compileall -q sdk/python && cd sdk/python && python -c "import quantstate as q; e = q.EMA(3); [e(x) for x in (1, 2, 3, 4)]; print(e.value if hasattr(e, 'value') else e)"
+  csharp:
+    runs-on: ${{ matrix.os }}
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet build sdk/csharp/EmaCross -c Release --nologo
+  cpp:
+    runs-on: ${{ matrix.os }}
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S sdk/cpp -B build && cmake --build build --config Release

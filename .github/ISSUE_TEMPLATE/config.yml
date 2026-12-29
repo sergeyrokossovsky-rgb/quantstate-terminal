@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: All functions
+    url: https://terminal.quantstate.pro/features?f=github
+    about: Search the list first, it may already be there
+  - name: Account and payment
+    url: mailto:support@quantstate.pro
+    about: Personal questions are answered by mail
